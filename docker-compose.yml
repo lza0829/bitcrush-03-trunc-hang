@@ -1,0 +1,17 @@
+name: bitcrush
+services:
+  backend:
+    build: ./backend
+    ports: ["12990:12990"]
+    volumes:
+      - bitcrush_data:/data
+      - ./fuzz:/fuzz:ro
+    environment:
+      数据目录: /data
+      语料目录: /fuzz/corpus
+  frontend:
+    build: ./frontend
+    ports: ["7990:80"]
+    depends_on: [backend]
+volumes:
+  bitcrush_data:
